@@ -2,17 +2,16 @@ function buildToDo(taskText) {
     const li = document.createElement("li");
     li.textContent = taskText;
 
-    const list = document.getElementById("tasks");
-    list.appendChild(li);
-};
+    document.getElementById("tasks").appendChild(li);
+}
 
 document.addEventListener("DOMContentLoaded", () => {
-
-    document
-        .getElementById('create-task-form')
-        .addEventListener('submit', (event) => {
+    document.getElementById("create-task-form")
+        .addEventListener("submit", (event) => {
             event.preventDefault();
-            const task = event.target.elements["new-task-description"].value;
+
+            const task = document.getElementById("new-task-description").value;
+
             buildToDo(task);
         });
 });
