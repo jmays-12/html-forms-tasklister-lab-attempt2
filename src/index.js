@@ -5,13 +5,12 @@ function buildToDo(taskText) {
     document.getElementById("tasks").appendChild(li);
 }
 
-document.addEventListener("DOMContentLoaded", () => {
-    document.getElementById("create-task-form")
-        .addEventListener("submit", (event) => {
-            event.preventDefault();
+const form = document.getElementById("create-task-form");
+const input = document.getElementById("new-task-description");
 
-            const task = document.getElementById("new-task-description").value;
+form.addEventListener("submit", (event) => {
+    event.preventDefault();
 
-            buildToDo(task);
-        });
+    const task = input.value;
+    buildToDo(task);
 });
